@@ -7,7 +7,11 @@
 export const blockKeys = ['aggression', 'intensities', 'sleep', 'medication', 'events', 'strategies'] as const;
 export type BlockKey = (typeof blockKeys)[number];
 
-export type Medicine = {id: string; name: string; time: string};
+/**
+ * A medicine on the diary's list. Suspended medicines stay on the list so old entries still
+ * show their name; they just stop appearing in new entries. `suspendedAt` is a YYYY-MM-DD day.
+ */
+export type Medicine = {id: string; name: string; time: string; suspendedAt?: string};
 
 export type DiaryMeta = {
   v: 1;
@@ -85,8 +89,25 @@ export function readMeta(value: unknown): DiaryMeta {
     v: 1,
     name: typeof data.name === 'string' ? data.name : '',
     blocks: {...defaultBlocks, ...(data.blocks ?? {})},
-    medicines: Array.isArray(data.medicines) ? data.medicines.filter((item) => item && typeof item.name === 'string') : [],
+    medicines: Array.isArray(data.medicines) ? data.medicines.filter((item) => item && typeof item.name === 'string').map(readMedicine) : [],
   };
+}
+
+function readMedicine(item: Medicine): Medicine {
+  const medicine: Medicine = {id: String(item.id), name: item.name, time: typeof item.time === 'string' ? item.time : ''};
+  if (typeof item.suspendedAt === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(item.suspendedAt)) medicine.suspendedAt = item.suspendedAt;
+  return medicine;
+}
+
+/** Medicines to show in an entry: the active ones, plus suspended ones this entry already recorded. */
+export function medicinesForEntry(medicines: Medicine[], recorded: Record<string, unknown> = {}): Medicine[] {
+  return medicines.filter((medicine) => !medicine.suspendedAt || medicine.id in recorded);
+}
+
+/** Today as YYYY-MM-DD in the device's time zone. */
+export function todayKey(now = new Date()): string {
+  const pad = (value: number) => String(value).padStart(2, '0');
+  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
 }
 
 export function readEntry(value: unknown): EntryContent | null {

@@ -118,6 +118,19 @@
     "namePlaceholder": "Ex.: nome 50 mg",
     "timeLabel": "Horário",
     "add": "Adicionar remédio",
+    "edit": "Editar {name}",
+    "editShort": "Editar",
+    "editHint": "Corrigir nome, dose ou horário não muda as entradas antigas: elas passam a mostrar o nome novo. Se trocou de remédio, suspenda o antigo e cadastre o novo.",
+    "done": "Pronto",
+    "cancel": "Cancelar",
+    "suspend": "Suspender {name}",
+    "suspendShort": "Suspender",
+    "resume": "Voltar a usar {name}",
+    "resumeShort": "Voltar a usar",
+    "suspendedTitle": "Suspensos",
+    "suspendedHint": "Não aparecem nas entradas novas, mas continuam com o nome certo no histórico.",
+    "suspendedOn": "suspenso em {date}",
+    "removeConfirm": "Excluir {name} de vez? As entradas antigas vão mostrar \"remédio removido\" no lugar do nome. Para só parar de anotar, deixe suspenso.",
     "remove": "Remover {name}",
     "removeShort": "Remover",
     "notReminder": "O curadiário só registra o que foi tomado. Não é lembrete de horário."
@@ -264,7 +277,7 @@
     "wakes": "Despertares à noite",
     "wakesMany": "4 ou mais",
     "food": "Alimentação",
-    "noMedicines": "Nenhum remédio cadastrado. Quem criou o diário cadastra em Pessoas → Ajustes.",
+    "noMedicines": "Nenhum remédio em uso.",
     "sideEffects": "Efeitos observados",
     "sideEffectsPlaceholder": "Sonolência, tremor, enjoo…",
     "eventTags": "O que aconteceu",
@@ -273,7 +286,11 @@
     "helped": "O que ajudou",
     "forConsultation": "Levar esta entrada para a próxima consulta",
     "encrypted": "Tudo é cifrado neste aparelho antes de ser enviado",
-    "save": "Salvar entrada"
+    "save": "Salvar entrada",
+    "editMedicines": "Editar remédios",
+    "medicinesByOwner": "Quem criou o diário cadastra e ajusta os remédios.",
+    "saveMedicines": "Salvar remédios",
+    "closeMedicines": "Fechar"
   },
   "Mood": {
     "plus3": {
@@ -465,6 +482,12 @@
     "pilot": "Versão de teste: o curadiário está em piloto com poucas famílias. Se algo der errado, avise pelo contato na página Sobre.",
     "release": "Versão {version}",
     "releases": {
+      "r0_2_0": {
+        "date": "28 de novembro de 2026",
+        "i1": "Remédios: dá para corrigir nome, dose e horário.",
+        "i2": "Remédio que parou de ser usado fica suspenso, em vez de excluído: sai das entradas novas e o histórico continua com o nome certo.",
+        "i3": "Quem criou o diário edita os remédios direto no bloco Medicação, sem sair da entrada."
+      },
       "r0_1_1": {
         "date": "20 de novembro de 2026",
         "i1": "Correção: o link de acesso do e-mail agora volta para o mesmo endereço em que foi pedido e conclui a entrada."

@@ -83,7 +83,7 @@ export function NewDiaryScreen() {
           </div>
         </Card>
         <BlockToggles value={blockValues} onChange={setBlockValues} />
-        {blockValues.medication && <MedicinesEditor value={medicines} onChange={setMedicines} />}
+        {blockValues.medication && <MedicinesEditor value={medicines} onChange={setMedicines} canSuspend={false} />}
         <Toggle
           checked={hasAcceptedTerms}
           onChange={setHasAcceptedTerms}
