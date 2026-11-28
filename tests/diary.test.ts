@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {formatMinutes, formatMood, nearestMood, readEntry, readMeta, sleepMinutes, summarize, withinDays, type DatedEntry, type EntryContent} from '../src/lib/diary';
+import {formatMinutes, formatMood, medicinesForEntry, nearestMood, readEntry, readMeta, todayKey, sleepMinutes, summarize, withinDays, type DatedEntry, type EntryContent} from '../src/lib/diary';
 
 const entry = (content: Partial<EntryContent>, writtenAt = '2026-11-19T21:00:00Z'): DatedEntry => ({
   id: crypto.randomUUID(),
@@ -59,4 +59,21 @@ test('period filter', () => {
   const list = [entry({}, '2026-11-19T12:00:00Z'), entry({}, '2026-10-01T12:00:00Z')];
   assert.equal(withinDays(list, 7, now).length, 1);
   assert.equal(withinDays(list, 90, now).length, 2);
+});
+
+test('suspended medicines keep their name and leave new entries', () => {
+  const meta = readMeta({
+    name: 'x',
+    medicines: [
+      {id: 'a', name: 'A 10 mg', time: '08:00'},
+      {id: 'b', name: 'B 5 mg', time: '', suspendedAt: '2026-11-28'},
+      {id: 'c', name: 'C', time: '', suspendedAt: 'yesterday'},
+    ],
+  });
+  assert.equal(meta.medicines[1].suspendedAt, '2026-11-28');
+  assert.equal(meta.medicines[2].suspendedAt, undefined);
+  const active = meta.medicines.filter((medicine) => medicine.id !== 'c');
+  assert.deepEqual(medicinesForEntry(active).map((medicine) => medicine.id), ['a']);
+  assert.deepEqual(medicinesForEntry(active, {b: 'taken'}).map((medicine) => medicine.id), ['a', 'b']);
+  assert.equal(todayKey(new Date(2026, 10, 3)), '2026-11-03');
 });

@@ -17,6 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
 // Newest first. Each key has a date and up to MAX_ITEMS items in messages → Version.releases.
 // Keep in step with CHANGELOG.md (the developer's version of the same list).
 const releases = [
+  {key: 'r0_2_0', version: '0.2.0'},
   {key: 'r0_1_1', version: '0.1.1'},
   {key: 'r0_1_0', version: '0.1.0'},
 ] as const;

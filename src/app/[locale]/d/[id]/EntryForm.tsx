@@ -6,6 +6,7 @@ import {AppHeader} from '@/components/layout/AppHeader';
 import blocks from '@/components/layout/Blocks.module.css';
 import screen from '@/components/layout/Screen.module.css';
 import {CrisisNotice} from '@/components/diary/CrisisNotice';
+import {MedicinesEditor} from '@/components/diary/DiarySettingsFields';
 import {Block, Chips, LevelScale, LockIcon, Segmented} from '@/components/diary/Controls';
 import styles from '@/components/diary/Diary.module.css';
 import {useScaleLabels} from '@/components/diary/labels';
@@ -22,6 +23,7 @@ import {
   foodLevels,
   formatMinutes,
   intensityKeys,
+  medicinesForEntry,
   NOTE_MAX_LENGTH,
   SHORT_TEXT_MAX_LENGTH,
   sleepMinutes,
@@ -34,10 +36,11 @@ import {
   type EntryContent,
   type FoodLevel,
   type IntensityKey,
+  type Medicine,
   type Mood,
   type Reporter,
 } from '@/lib/diary';
-import {sealEntry} from '@/lib/vault';
+import {saveMeta, sealEntry} from '@/lib/vault';
 import type {OpenDiary} from './DiaryScreen';
 
 /** "2026-11-20T14:12" for <input type="datetime-local">, in this device's time. */
@@ -49,7 +52,19 @@ function toLocalInput(date: Date) {
 const toggle = (list: string[], value: string) => (list.includes(value) ? list.filter((item) => item !== value) : [...list, value]);
 
 /** New entry, or editing one of mine. Only the blocks this diary records are shown. */
-export function EntryForm({diary, entry, onClose, onSaved}: {diary: OpenDiary; entry: DatedEntry | null; onClose: () => void; onSaved: () => Promise<void>}) {
+export function EntryForm({
+  diary,
+  entry,
+  onClose,
+  onSaved,
+  onMetaChanged,
+}: {
+  diary: OpenDiary;
+  entry: DatedEntry | null;
+  onClose: () => void;
+  onSaved: () => Promise<void>;
+  onMetaChanged: () => Promise<void>;
+}) {
   const t = useTranslations('EntryForm');
   const labels = useTranslations('Entry');
   const blockNames = useTranslations('Blocks');
@@ -85,6 +100,7 @@ export function EntryForm({diary, entry, onClose, onSaved}: {diary: OpenDiary; e
   const filled = t('filled');
   const optional = t('optional');
   const minutes = sleepMinutes(sleepFrom, sleepTo);
+  const shownMedicines = medicinesForEntry(meta.medicines, previous?.medication?.doses);
 
   async function handleSave() {
     if (mood === null) {
@@ -224,8 +240,12 @@ export function EntryForm({diary, entry, onClose, onSaved}: {diary: OpenDiary; e
 
       {meta.blocks.medication && (
         <Block title={blockNames('medication.title')} status={Object.keys(doses).length || sideEffects ? filled : optional}>
-          {meta.medicines.length === 0 && <p className={blocks.muted}>{t('noMedicines')}</p>}
-          {meta.medicines.map((medicine) => (
+          {shownMedicines.length === 0 && (
+            <p className={blocks.muted}>
+              {t('noMedicines')} {details.role !== 'owner' && t('medicinesByOwner')}
+            </p>
+          )}
+          {shownMedicines.map((medicine) => (
             <div key={medicine.id} className={styles.medicine}>
               <div className={blocks.split}>
                 <span className={blocks.listTitle}>{medicine.name}</span>
@@ -240,6 +260,7 @@ export function EntryForm({diary, entry, onClose, onSaved}: {diary: OpenDiary; e
               />
             </div>
           ))}
+          {details.role === 'owner' && <MedicinesQuickEdit diary={diary} onSaved={onMetaChanged} />}
           <TextField label={t('sideEffects')} placeholder={t('sideEffectsPlaceholder')} maxLength={SHORT_TEXT_MAX_LENGTH} value={sideEffects} onChange={(event) => setSideEffects(event.target.value)} />
         </Block>
       )}
@@ -278,5 +299,55 @@ export function EntryForm({diary, entry, onClose, onSaved}: {diary: OpenDiary; e
         {t('save')}
       </Button>
     </main>
+  );
+}
+
+/** The owner adjusts the medicine list without leaving the entry being written. */
+function MedicinesQuickEdit({diary, onSaved}: {diary: OpenDiary; onSaved: () => Promise<void>}) {
+  const t = useTranslations('EntryForm');
+  const errorMessage = useRpcErrorMessage();
+  const [medicines, setMedicines] = useState<Medicine[] | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [isBusy, setIsBusy] = useState(false);
+
+  if (!medicines) {
+    return (
+      <Button variant="ghost" onClick={() => setMedicines(diary.meta.medicines)}>
+        {t('editMedicines')}
+      </Button>
+    );
+  }
+
+  async function handleSave() {
+    if (!medicines) return;
+    setIsBusy(true);
+    setError(null);
+    try {
+      await saveMeta(diary.details.id, diary.ring, diary.details.keyVersion, {...diary.meta, medicines});
+      await onSaved();
+      setMedicines(null);
+    } catch (failure) {
+      setError(errorMessage(failure));
+    }
+    setIsBusy(false);
+  }
+
+  return (
+    <div className={screen.stack}>
+      <MedicinesEditor value={medicines} onChange={setMedicines} />
+      {error && (
+        <p className={screen.formError} role="alert">
+          {error}
+        </p>
+      )}
+      <div className={blocks.split}>
+        <Button variant="ghost" onClick={() => setMedicines(null)}>
+          {t('closeMedicines')}
+        </Button>
+        <Button onClick={() => void handleSave()} isLoading={isBusy} disabled={JSON.stringify(medicines) === JSON.stringify(diary.meta.medicines)}>
+          {t('saveMedicines')}
+        </Button>
+      </div>
+    </div>
   );
 }

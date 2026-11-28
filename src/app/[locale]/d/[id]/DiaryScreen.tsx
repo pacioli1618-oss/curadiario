@@ -79,6 +79,7 @@ export function DiaryScreen({diaryId}: {diaryId: string}) {
         diary={diary}
         entry={editing === 'new' ? null : editing}
         onClose={() => setEditing(null)}
+        onMetaChanged={refresh}
         onSaved={async () => {
           await refresh();
           setEditing(null);

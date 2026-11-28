@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.0 — 2026-11-28
+
+* Medicines: edit name, dose and time in place.
+* Suspend instead of delete: a suspended medicine (`suspendedAt`, stored inside the encrypted
+  meta) leaves new entries but keeps its name in the history. Deleting for good is still possible
+  from the suspended list, with a warning. A new diary, with no history yet, keeps plain removal.
+* The owner edits the medicine list from the Medication block of an entry, without leaving it.
+* Entries being edited still show suspended medicines they already recorded.
+
 ## 0.1.1 — 2026-11-20
 
 * Fix: the magic link returns to the address where it was asked for (it went to the production
