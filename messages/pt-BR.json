@@ -117,6 +117,19 @@
     "nameLabel": "Nome e dose",
     "namePlaceholder": "Ex.: nome 50 mg",
     "timeLabel": "Horário",
+    "whenLabel": "Quando toma",
+    "whenTime": "Horário",
+    "whenPeriod": "Período do dia",
+    "periodLabel": "Período",
+    "periods": {
+      "breakfast": "Café da manhã",
+      "morning": "Manhã",
+      "lunch": "Almoço",
+      "afternoon": "Tarde",
+      "dinner": "Jantar",
+      "night": "Noite",
+      "bedtime": "Ao deitar"
+    },
     "add": "Adicionar remédio",
     "edit": "Editar {name}",
     "editShort": "Editar",
@@ -482,6 +495,10 @@
     "pilot": "Versão de teste: o curadiário está em piloto com poucas famílias. Se algo der errado, avise pelo contato na página Sobre.",
     "release": "Versão {version}",
     "releases": {
+      "r0_3_0": {
+        "date": "28 de novembro de 2026",
+        "i1": "Remédios: além do horário, dá para registrar o período do dia — café da manhã, manhã, almoço, tarde, jantar, noite ou ao deitar."
+      },
       "r0_2_0": {
         "date": "28 de novembro de 2026",
         "i1": "Remédios: dá para corrigir nome, dose e horário.",

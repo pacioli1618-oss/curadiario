@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0 — 2026-11-28
+
+* Medicines: the usual moment can be a clock time or a part of the day (breakfast, morning, lunch,
+  afternoon, dinner, night, bedtime), stored as `period` inside the encrypted meta. One or the other, never
+  both.
+
 ## 0.2.0 — 2026-11-28
 
 * Medicines: edit name, dose and time in place.

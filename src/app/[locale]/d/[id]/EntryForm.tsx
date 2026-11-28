@@ -6,7 +6,7 @@ import {AppHeader} from '@/components/layout/AppHeader';
 import blocks from '@/components/layout/Blocks.module.css';
 import screen from '@/components/layout/Screen.module.css';
 import {CrisisNotice} from '@/components/diary/CrisisNotice';
-import {MedicinesEditor} from '@/components/diary/DiarySettingsFields';
+import {MedicinesEditor, useMedicineWhen} from '@/components/diary/DiarySettingsFields';
 import {Block, Chips, LevelScale, LockIcon, Segmented} from '@/components/diary/Controls';
 import styles from '@/components/diary/Diary.module.css';
 import {useScaleLabels} from '@/components/diary/labels';
@@ -100,6 +100,7 @@ export function EntryForm({
   const filled = t('filled');
   const optional = t('optional');
   const minutes = sleepMinutes(sleepFrom, sleepTo);
+  const medicineWhen = useMedicineWhen();
   const shownMedicines = medicinesForEntry(meta.medicines, previous?.medication?.doses);
 
   async function handleSave() {
@@ -249,7 +250,7 @@ export function EntryForm({
             <div key={medicine.id} className={styles.medicine}>
               <div className={blocks.split}>
                 <span className={blocks.listTitle}>{medicine.name}</span>
-                {medicine.time && <span className={`${blocks.muted} ${blocks.mono}`}>{medicine.time}</span>}
+                {medicineWhen(medicine) && <span className={`${blocks.muted} ${medicine.period ? '' : blocks.mono}`}>{medicineWhen(medicine)}</span>}
               </div>
               <Segmented
                 label={medicine.name}

@@ -7,11 +7,16 @@
 export const blockKeys = ['aggression', 'intensities', 'sleep', 'medication', 'events', 'strategies'] as const;
 export type BlockKey = (typeof blockKeys)[number];
 
+/** When a medicine is usually taken, as a part of the day instead of a clock time. In day order. */
+export const medicinePeriods = ['breakfast', 'morning', 'lunch', 'afternoon', 'dinner', 'night', 'bedtime'] as const;
+export type MedicinePeriod = (typeof medicinePeriods)[number];
+
 /**
- * A medicine on the diary's list. Suspended medicines stay on the list so old entries still
+ * A medicine on the diary's list. It has a clock time (`time`, HH:MM), a part of the day
+ * (`period`) or neither, never both. Suspended medicines stay on the list so old entries still
  * show their name; they just stop appearing in new entries. `suspendedAt` is a YYYY-MM-DD day.
  */
-export type Medicine = {id: string; name: string; time: string; suspendedAt?: string};
+export type Medicine = {id: string; name: string; time: string; period?: MedicinePeriod; suspendedAt?: string};
 
 export type DiaryMeta = {
   v: 1;
@@ -95,6 +100,10 @@ export function readMeta(value: unknown): DiaryMeta {
 
 function readMedicine(item: Medicine): Medicine {
   const medicine: Medicine = {id: String(item.id), name: item.name, time: typeof item.time === 'string' ? item.time : ''};
+  if (medicinePeriods.includes(item.period as MedicinePeriod)) {
+    medicine.period = item.period;
+    medicine.time = '';
+  }
   if (typeof item.suspendedAt === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(item.suspendedAt)) medicine.suspendedAt = item.suspendedAt;
   return medicine;
 }
