@@ -77,3 +77,15 @@ test('suspended medicines keep their name and leave new entries', () => {
   assert.deepEqual(medicinesForEntry(active, {b: 'taken'}).map((medicine) => medicine.id), ['a', 'b']);
   assert.equal(todayKey(new Date(2026, 10, 3)), '2026-11-03');
 });
+
+test('a medicine has a time or a period, never both', () => {
+  const meta = readMeta({
+    name: 'x',
+    medicines: [
+      {id: 'a', name: 'A', time: '08:00', period: 'lunch'},
+      {id: 'b', name: 'B', time: '21:00', period: 'teatime'},
+    ],
+  });
+  assert.deepEqual(meta.medicines[0], {id: 'a', name: 'A', time: '', period: 'lunch'});
+  assert.deepEqual(meta.medicines[1], {id: 'b', name: 'B', time: '21:00'});
+});
