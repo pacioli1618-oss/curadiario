@@ -127,7 +127,8 @@
       "lunch": "Almoço",
       "afternoon": "Tarde",
       "dinner": "Jantar",
-      "night": "Noite"
+      "night": "Noite",
+      "bedtime": "Ao deitar"
     },
     "add": "Adicionar remédio",
     "edit": "Editar {name}",
@@ -496,7 +497,7 @@
     "releases": {
       "r0_3_0": {
         "date": "28 de novembro de 2026",
-        "i1": "Remédios: além do horário, dá para registrar o período do dia — café da manhã, manhã, almoço, tarde, jantar ou noite."
+        "i1": "Remédios: além do horário, dá para registrar o período do dia — café da manhã, manhã, almoço, tarde, jantar, noite ou ao deitar."
       },
       "r0_2_0": {
         "date": "28 de novembro de 2026",

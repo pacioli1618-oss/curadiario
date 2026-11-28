@@ -8,7 +8,7 @@ export const blockKeys = ['aggression', 'intensities', 'sleep', 'medication', 'e
 export type BlockKey = (typeof blockKeys)[number];
 
 /** When a medicine is usually taken, as a part of the day instead of a clock time. In day order. */
-export const medicinePeriods = ['breakfast', 'morning', 'lunch', 'afternoon', 'dinner', 'night'] as const;
+export const medicinePeriods = ['breakfast', 'morning', 'lunch', 'afternoon', 'dinner', 'night', 'bedtime'] as const;
 export type MedicinePeriod = (typeof medicinePeriods)[number];
 
 /**
