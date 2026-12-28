@@ -11,8 +11,8 @@ import {Button} from '@/components/ui/Button';
 import {Card} from '@/components/ui/Card';
 import {TextField} from '@/components/ui/TextField';
 import {useRpcErrorMessage} from '@/i18n/errors';
-import {Link} from '@/i18n/navigation';
-import type * as api from '@/lib/api';
+import {Link, useRouter} from '@/i18n/navigation';
+import * as api from '@/lib/api';
 import {fingerprint, normalizeRecoveryCode} from '@/lib/crypto';
 import {recoverWithCode} from '@/lib/vault';
 
@@ -25,6 +25,9 @@ export function LockedScreen({details, onUnlocked}: {details: api.DiaryDetails; 
   const [code, setCode] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [isBusy, setIsBusy] = useState(false);
+  const router = useRouter();
+  const [deleteError, setDeleteError] = useState<string | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
     void fingerprint(device.publicJwk).then(setPrint);
@@ -44,6 +47,25 @@ export function LockedScreen({details, onUnlocked}: {details: api.DiaryDetails; 
     } catch (failure) {
       setError(errorMessage(failure));
       setIsBusy(false);
+    }
+  }
+
+  // With no key the name can't be read, so the confirmation is a typed word instead.
+  async function handleDelete() {
+    const typed = window.prompt(t('deletePrompt', {word: t('deleteWord')}));
+    if (typed === null) return;
+    if (typed.trim().toLocaleLowerCase('pt-BR') !== t('deleteWord').toLocaleLowerCase('pt-BR')) {
+      setDeleteError(t('deleteMismatch'));
+      return;
+    }
+    setIsDeleting(true);
+    setDeleteError(null);
+    try {
+      await api.deleteDiary(details.id);
+      router.replace('/');
+    } catch (failure) {
+      setDeleteError(errorMessage(failure));
+      setIsDeleting(false);
     }
   }
 
@@ -94,6 +116,23 @@ export function LockedScreen({details, onUnlocked}: {details: api.DiaryDetails; 
               {t('recover')}
             </Button>
           </form>
+        </Card>
+      )}
+
+      {details.role === 'owner' && (
+        <Card variant="large">
+          <div className={screen.stack}>
+            <h2 className={screen.sectionTitle}>{t('deleteTitle')}</h2>
+            <p className={blocks.lead}>{t('deleteBody')}</p>
+            {deleteError && (
+              <p className={screen.formError} role="alert">
+                {deleteError}
+              </p>
+            )}
+            <Button variant="ghost" onClick={() => void handleDelete()} isLoading={isDeleting}>
+              {t('delete')}
+            </Button>
+          </div>
         </Card>
       )}
     </main>
