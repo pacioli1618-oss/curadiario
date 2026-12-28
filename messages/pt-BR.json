@@ -174,7 +174,13 @@
     "recoverBody": "Você criou este diário. Com o código de recuperação, este aparelho recebe a chave na hora.",
     "codeLabel": "Código de recuperação",
     "codeInvalid": "O código tem 24 letras e números. Confira e tente de novo.",
-    "recover": "Recuperar com o código"
+    "recover": "Recuperar com o código",
+    "deleteTitle": "Sem o aparelho e sem o código?",
+    "deleteBody": "Sem um aparelho aprovado ou o código de recuperação, ninguém consegue mais ler este diário. Se for o caso, você pode excluí-lo: some da sua lista e da lista de todo mundo, com todas as entradas. Não dá para desfazer.",
+    "delete": "Excluir este diário",
+    "deleteWord": "excluir",
+    "deletePrompt": "Isso apaga o diário e todas as entradas para todo mundo, para sempre. Para confirmar, escreva: {word}",
+    "deleteMismatch": "A palavra não confere. Nada foi excluído."
   },
   "Approvals": {
     "title": "Aparelhos esperando aprovação",
@@ -495,6 +501,10 @@
     "pilot": "Versão de teste: o curadiário está em piloto com poucas famílias. Se algo der errado, avise pelo contato na página Sobre.",
     "release": "Versão {version}",
     "releases": {
+      "r0_3_1": {
+        "date": "28 de dezembro de 2026",
+        "i1": "Quem criou um diário pode excluí-lo mesmo sem um aparelho aprovado e sem o código de recuperação."
+      },
       "r0_3_0": {
         "date": "28 de novembro de 2026",
         "i1": "Remédios: além do horário, dá para registrar o período do dia — café da manhã, manhã, almoço, tarde, jantar, noite ou ao deitar."

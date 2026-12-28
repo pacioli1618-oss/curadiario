@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.1 — 2026-12-28
+
+* The owner can delete a diary from the locked screen, when no device holds its key and the
+  recovery code is lost. Confirmed by typing a word, since the name can't be decrypted there.
+  Deleting needs no key: cd_delete_diary already checks only the owner role.
+
 ## 0.3.0 — 2026-11-28
 
 * Medicines: the usual moment can be a clock time or a part of the day (breakfast, morning, lunch,
